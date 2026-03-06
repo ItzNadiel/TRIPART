@@ -1,0 +1,210 @@
+.nosotros {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  background: #ffffff;
+  position: relative;
+}
+
+.nosotros::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+}
+
+.nosotros-content {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+}
+
+.section-title {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin: 0 0 3rem 0;
+  line-height: 1.2;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #000, transparent);
+}
+
+.artistas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-top: 5rem;
+}
+
+.artista-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(248, 248, 248, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.artista-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.artista-image-wrapper {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.artista-card:hover .artista-image-wrapper {
+  border-color: rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.artista-image-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.artista-card:hover .artista-image-wrapper::before {
+  opacity: 1;
+}
+
+.artista-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.artista-card:hover .artista-image-wrapper img {
+  transform: scale(1.1);
+}
+
+.artista-info {
+  text-align: center;
+  width: 100%;
+}
+
+.artista-info h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+  transition: color 0.3s ease;
+}
+
+.artista-card:hover .artista-info h3 {
+  color: #000;
+}
+
+.artista-especialidad {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  color: #999;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 1.5rem 0;
+  font-weight: 300;
+}
+
+.artista-descripcion {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+  color: #666;
+  margin: 0;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.artista-card:hover .artista-descripcion {
+  color: #555;
+}
+
+@media (max-width: 1024px) {
+  .artistas-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+  }
+  
+  .artista-image-wrapper {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nosotros {
+    padding: 4rem 1.5rem;
+  }
+  
+  .section-title {
+    margin: 0 0 2rem 0;
+    letter-spacing: 0.05em;
+  }
+  
+  .artistas-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .artista-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .artista-image-wrapper {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nosotros {
+    padding: 3rem 1rem;
+  }
+  
+  .artista-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .artista-image-wrapper {
+    width: 130px;
+    height: 130px;
+  }
+}
